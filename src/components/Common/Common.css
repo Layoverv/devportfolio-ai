@@ -1,0 +1,78 @@
+/* ---------- SectionTitle ---------- */
+.section-title {
+  margin-bottom: 48px;
+}
+
+.section-title--center {
+  text-align: center;
+}
+
+.section-title--center .section-title__subtitle {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-title__eyebrow {
+  display: block;
+  margin-bottom: -0.12em;
+  color: var(--color-primary);
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.section-title__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.section-title__subtitle {
+  max-width: 600px;
+  margin: 0;
+  color: var(--color-muted);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+
+/* ---------- SocialLinks ---------- */
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.social__link:hover {
+  transform: translateY(-3px);
+}
+
+.social--normal img {
+  width: 42px;
+  height: 42px;
+}
+
+.social--small {
+  margin-top: 12px;
+}
+
+.social--small img {
+  width: 34px;
+  height: 34px;
+}

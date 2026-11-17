@@ -1,0 +1,229 @@
+/* ==========================================================
+   Estilos globales y variables compartidas por ambos estudiantes.
+   Estilo: editorial negro y rojo + tarjetas de vidrio (glassmorphism).
+   Usa estas variables y la clase .glass en tus componentes.
+   ========================================================== */
+:root {
+  --color-bg: #050505;
+  --color-text: #f5f5f5;
+  --color-muted: #a1a1a1;
+  --color-primary: #ff3131;
+  --color-primary-hover: #ff5252;
+  --color-accent: #ff3131;
+  --color-success: #4ade80;
+  --color-error: #ff6b6b;
+
+  /* Vidrio tipo iOS */
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-bg-strong: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.22);
+  --glass-blur: blur(24px) saturate(170%);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  /* Compatibilidad con nombres anteriores */
+  --color-surface: var(--glass-bg);
+  --color-surface-2: var(--glass-bg-strong);
+  --color-border: var(--glass-border);
+
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --shadow: var(--glass-shadow);
+  --max-width: 1180px;
+  --navbar-height: 84px;
+
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
+  --font-script: 'Allura', 'Brush Script MT', cursive;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--navbar-height) + 16px);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Luces rojas difuminadas detrás de todo: dan color al efecto vidrio */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40vw 40vw at 85% 10%, rgba(255, 49, 49, 0.22), transparent 60%),
+    radial-gradient(35vw 35vw at 5% 60%, rgba(255, 49, 49, 0.14), transparent 60%),
+    radial-gradient(30vw 30vw at 70% 95%, rgba(255, 120, 80, 0.1), transparent 60%);
+}
+
+::selection {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  padding-top: var(--navbar-height);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  font-weight: 600;
+}
+
+/* Contenedor y secciones reutilizables */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 88px 0;
+}
+
+/* Antes cambiaba el fondo; ahora todas las secciones comparten el fondo negro */
+.section--alt {
+  position: relative;
+}
+
+/* ---------- Vidrio ---------- */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.text-gradient {
+  color: var(--color-primary);
+}
+
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(255, 49, 49, 0.35);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn--outline {
+  background: var(--glass-bg);
+  color: var(--color-text);
+  border-color: var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.btn--outline:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-highlight);
+}
+
+.btn--small {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Marcador para módulos aún no desarrollados */
+.placeholder {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+  border: 1px dashed var(--glass-highlight);
+  border-radius: var(--radius);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--color-muted);
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+}

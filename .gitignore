@@ -1,0 +1,26 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+dist-ssr/
+
+# Variables de entorno (contienen la clave de la API)
+.env
+.env.local
+.env.*.local
+
+# Mensajes de contacto guardados por el backend
+server/data/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editores y sistema operativo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

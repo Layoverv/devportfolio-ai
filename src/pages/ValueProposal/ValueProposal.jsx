@@ -1,22 +1,33 @@
+import { Link } from 'react-router-dom';
 import SectionTitle from '../../components/Common/SectionTitle.jsx';
+import './ValueProposal.css';
 
-/**
- * MÓDULO DEL ESTUDIANTE 2 (Deyby Alejandro Rodríguez Castillo)
- * Rama de trabajo: feature/estudiante-2
- *
- * Pendiente de desarrollar: vista de propuesta de valor.
- */
+const strengths = [
+  { number: '01', title: 'Soluciones útiles', text: 'Primero entendemos el problema; después proponemos una interfaz clara que facilite las tareas del día a día.' },
+  { number: '02', title: 'Diseño con propósito', text: 'Experiencias adaptables, accesibles y organizadas para que las personas encuentren lo que necesitan.' },
+  { number: '03', title: 'Mejora continua', text: 'Prototipos que pueden probarse, ajustarse y ampliarse conforme evolucionan los requisitos.' },
+];
+
+const steps = [
+  { label: 'Descubrir', description: 'Escuchar la necesidad y definir el alcance.' },
+  { label: 'Diseñar', description: 'Organizar contenido, pantallas e interacción.' },
+  { label: 'Construir', description: 'Crear componentes funcionales y reutilizables.' },
+  { label: 'Validar', description: 'Comprobar resultados y corregir oportunidades de mejora.' },
+];
+
 export default function ValueProposal() {
-  return (
-    <section className="section">
-      <div className="container">
-        <SectionTitle
-          eyebrow="lo que ofrezco"
-          title="Propuesta de valor"
-          subtitle="Esta sección la desarrolla el Estudiante 2."
-        />
-        <p className="placeholder">Módulo en construcción</p>
+  return <section className="section value-page">
+    <div className="container">
+      <SectionTitle eyebrow="cómo aporto valor" title="Propuesta de valor" subtitle="Tecnología comprensible, experiencias cuidadas y soluciones enfocadas en necesidades concretas." />
+      <div className="value-hero glass">
+        <div><span className="value-eyebrow">IDEAS QUE SE CONVIERTEN EN SOLUCIONES</span><h3>Diseñar para las personas. <em>Construir para mejorar.</em></h3><p>Mi enfoque une desarrollo web, organización de la información y aprendizaje constante para convertir retos cotidianos en herramientas digitales sencillas de utilizar.</p><div className="value-hero__links"><Link to="/proyectos" className="btn btn--primary">Explorar proyectos</Link><Link to="/chat#contacto" className="btn btn--outline">Hablemos de tu idea</Link></div></div>
+        <div className="value-hero__graphic" aria-hidden="true"><span>IDEA</span><strong>→</strong><span>IMPACTO</span></div>
       </div>
-    </section>
-  );
+      <div className="value-section-heading"><span>01 / LO QUE APORTO</span><h3>Mis pilares de trabajo</h3></div>
+      <div className="value-cards">{strengths.map((item) => <article className="value-card glass" key={item.number}><span>{item.number}</span><h4>{item.title}</h4><p>{item.text}</p></article>)}</div>
+      <div className="value-section-heading"><span>02 / MI METODOLOGÍA</span><h3>De la necesidad a la solución</h3></div>
+      <div className="value-steps">{steps.map((step, index) => <article className="value-step" key={step.label}><div className="value-step__number">{String(index + 1).padStart(2, '0')}</div><h4>{step.label}</h4><p>{step.description}</p></article>)}</div>
+      <div className="value-cta glass"><div><span className="value-eyebrow">SIGUIENTE PASO</span><h3>¿Tienes un proyecto en mente?</h3><p>Conversemos sobre cómo transformar una idea en una experiencia digital funcional.</p></div><Link to="/chat#contacto" className="btn btn--primary">Contactar ↗</Link></div>
+    </div>
+  </section>;
 }

@@ -7,8 +7,15 @@ dist-ssr/
 
 # Variables de entorno (contienen la clave de la API)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+coverage/
+*.tsbuildinfo
 
 # Mensajes de contacto guardados por el backend
 server/data/

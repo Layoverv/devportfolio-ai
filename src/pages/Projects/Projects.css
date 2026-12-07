@@ -41,7 +41,7 @@
 .project-drawer__eyebrow { color: var(--color-primary); font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .project-drawer h2 { margin: 16px 0; font-family: var(--font-display); font-size: clamp(2.1rem,5vw,3.7rem); font-weight: 400; text-transform: uppercase; }
 .project-drawer__lead { margin-bottom: 28px; color: #ddd; font-size: 1rem; }
-.project-drawer__fields { display: grid; }
+.project-drawer__fields { display: grid; margin: 0; }
 .project-drawer__fields > div { padding: 14px 0; border-top: 1px solid var(--glass-border); }
 .project-drawer dt { color: var(--color-muted); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
 .project-drawer dd { margin: 6px 0 0; line-height: 1.5; overflow-wrap: anywhere; }

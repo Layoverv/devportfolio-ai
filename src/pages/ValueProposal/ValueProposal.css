@@ -30,3 +30,18 @@
 @media (max-width: 560px) { .value-steps { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; } .value-hero__links { align-items: stretch; flex-direction: column; } .value-hero__links .btn, .value-cta .btn { width: 100%; } }
 @media (max-width: 390px) { .value-steps { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .value-card { transition: none; } }
+
+/* Carrusel de información */
+.value-carousel { margin-top: 24px; padding: clamp(24px,4vw,44px); }
+.value-carousel__viewport { overflow: hidden; }
+.value-carousel__track { display: flex; transition: transform .5s ease; }
+.value-carousel__slide { flex: 0 0 100%; min-width: 0; }
+.value-carousel__slide h3 { margin: 14px 0 10px; font-family: var(--font-display); font-size: clamp(1.9rem,4vw,3.2rem); font-weight: 400; text-transform: uppercase; }
+.value-carousel__slide p { max-width: 620px; margin: 0; color: var(--color-muted); }
+.value-carousel__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+.value-carousel__controls button { min-width: 40px; height: 40px; border: 1px solid var(--glass-border); border-radius: 999px; background: var(--glass-bg); color: var(--color-text); font: inherit; cursor: pointer; }
+.value-carousel__controls button:hover { border-color: var(--color-primary); }
+.value-carousel__controls .value-carousel__dot { width: 24px; min-width: 24px; height: 24px; padding: 0; border: 6px solid transparent; background: var(--color-muted); background-clip: padding-box; }
+.value-carousel__controls .value-carousel__dot.is-active { background-color: var(--color-primary); }
+.value-carousel__controls .value-carousel__toggle { margin-left: auto; padding: 0 18px; font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) { .value-carousel__track { transition: none; } }

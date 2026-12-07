@@ -30,9 +30,9 @@ export default function Footer() {
 
           <div>
             <p className="footer__title">Contacto</p>
-            <a className="footer__text" href={`mailto:${profile.email}`}>
-              {profile.email}
-            </a>
+            <Link className="footer__text" to="/chat#contacto">
+              Formulario de contacto
+            </Link>
             <SocialLinks size="small" />
           </div>
         </div>

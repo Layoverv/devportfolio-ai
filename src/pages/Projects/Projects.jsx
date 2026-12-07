@@ -118,9 +118,9 @@ export default function Projects() {
           <span className="project-drawer__eyebrow">{selected.category} · {selected.year}</span>
           <h2 id="project-detail-title">{selected.title}</h2>
           <p className="project-drawer__lead">{selected.summary}</p>
-          <div className="project-drawer__fields">
+          <dl className="project-drawer__fields">
             {[['Identificador', selected.id], ['Categoría', selected.category], ['Año', selected.year], ['Tecnologías', selected.technologies], ['Descripción', selected.summary], ['Problema', selected.challenge], ['Solución propuesta', selected.solution], ['Resultado', selected.result]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-          </div>
+          </dl>
           <button className="btn btn--outline project-drawer__close" type="button" onClick={() => setSelected(null)}>Volver a proyectos</button>
         </aside>
       </div>}

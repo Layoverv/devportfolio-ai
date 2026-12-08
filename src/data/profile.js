@@ -1,9 +1,8 @@
 /**
  * Datos del perfil (Módulo 1: Presentación y biografía).
  *
- * JOSÉ LUIS: reemplaza todo lo marcado con "COMPLETAR" por tu información real.
- * Este archivo también lo usa el backend para darle contexto al chat de IA,
- * así que lo que escribas aquí es lo que el asistente sabrá de ti.
+ * Este archivo también lo usa el backend para darle contexto al chat de IA:
+ * lo que se escriba aquí es lo que el asistente sabrá.
  */
 export const profile = {
   name: 'José Luis Oviedo Camacho',
@@ -14,26 +13,25 @@ export const profile = {
   heroLine2: 'OVIEDO C.',
   heroScript1: 'hola, soy', // palabra en letra cursiva sobre la primera línea
   heroScript2: 'developer', // palabra en letra cursiva sobre la segunda línea
-  quote: 'Cada línea de código es una oportunidad para aprender algo nuevo.', // COMPLETAR: tu frase
-  role: 'Desarrollador Frontend en formación', // COMPLETAR: tu rol o título
+  quote: 'Cada línea de código es una oportunidad para aprender algo nuevo.',
+  role: 'Desarrollador de software en formación',
   tagline: 'Construyo interfaces web modernas con React y JavaScript.',
   description:
-    'Estudiante de Tecnología en Sistemas de Información apasionado por el desarrollo web. ' + // COMPLETAR
-    'Me gusta crear aplicaciones claras, funcionales y adaptables a cualquier dispositivo, ' +
-    'y aprovecho herramientas de inteligencia artificial para aprender y trabajar mejor.',
-  image: '/images/perfil.svg', // COMPLETAR: pon tu foto en public/images/ y cambia la ruta
-  location: 'Cali, Colombia', // COMPLETAR
-  email: 'correo@ejemplo.com', // COMPLETAR: tu correo de contacto
+    'Estudiante de 7.º semestre de Tecnología en Sistemas de Información en la UNIAJC, con formación en ' +
+    'programación, redes, sistemas operativos, bases de datos y atención al cliente. Me oriento a resolver ' +
+    'problemas técnicos y busco mi primera experiencia profesional.',
+  image: '/images/perfil.svg',
+  location: 'Cali, Colombia',
 
   // Biografía: mínimo tres elementos
   biography: [
     {
       title: 'Formación',
-      text: 'Estudiante de Tecnología en Sistemas de Información. (COMPLETAR: institución y semestre)',
+      text: 'Tecnología en Sistemas de Información en la Institución Universitaria Antonio José Camacho (UNIAJC), 7.º semestre. Bachiller Técnico de la I. E. Leonor Lourido de Velasco, Yumbo (2022).',
     },
     {
       title: 'Desarrollo web',
-      text: 'Experiencia construyendo interfaces con HTML, CSS, JavaScript y React. (COMPLETAR)',
+      text: 'Aprendo desarrollo web construyendo proyectos con HTML, CSS, JavaScript, React y Node.js, como este portafolio.',
     },
     {
       title: 'Inteligencia artificial',
@@ -41,23 +39,13 @@ export const profile = {
     },
     {
       title: 'Objetivo profesional',
-      text: 'Crecer como desarrollador y aportar soluciones de software útiles. (COMPLETAR)',
+      text: 'Conseguir mi primera experiencia, en prácticas o empleo, en soporte técnico, análisis de sistemas o desarrollo de software.',
     },
   ],
 
-  // Redes sociales: mínimo dos
+  // Redes sociales: mínimo dos. Los íconos están en public/icons/
   socialLinks: [
-    {
-      name: 'GitHub',
-      url: 'https://github.com/', // COMPLETAR: https://github.com/tu-usuario
-    },
-    {
-      name: 'LinkedIn',
-      url: 'https://www.linkedin.com/', // COMPLETAR: tu perfil de LinkedIn
-    },
-    {
-      name: 'Correo',
-      url: 'mailto:correo@ejemplo.com', // COMPLETAR
-    },
+    { name: 'GitHub', url: 'https://github.com/Layoverv', icon: '/icons/github.svg' },
+    { name: 'Mis enlaces', url: 'https://nwn.gg/th.lv', icon: '/icons/link.svg' },
   ],
 };

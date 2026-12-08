@@ -2,7 +2,13 @@
 
 Portafolio profesional desarrollado en **React** que incluye un **asistente virtual conectado a un modelo de inteligencia artificial (Google Gemini)**, un listado de proyectos, la presentación del stack tecnológico y un formulario de contacto validado.
 
-Proyecto del **Grupo 8**.
+Proyecto final de *Desarrollo de Apps asistido con IA* — Institución Universitaria Antonio José Camacho (UNIAJC) — **Grupo 8**: José Luis Oviedo Camacho y Deyby Alejandro Rodríguez Castillo.
+
+Presentación: [docs/presentacion-proyecto-final.pdf](docs/presentacion-proyecto-final.pdf)
+
+![Vista de inicio](docs/capturas/inicio.png)
+
+**Contenido:** [Vistas y requerimientos](#8-vistas-del-proyecto-y-sus-requerimientos) · [Partes del sistema](#9-características-de-las-partes-del-sistema) · [Puesta en funcionamiento](#4-instalación-y-puesta-en-funcionamiento) · [Despliegue en Vercel](#13-despliegue-en-vercel) · [Cambios recientes](#14-cambios-de-la-última-semana)
 
 ---
 
@@ -26,8 +32,9 @@ Proyecto del **Grupo 8**.
 | Frontend | React 19, React Router, JavaScript, HTML5, CSS3 |
 | Herramienta de build | Vite |
 | Backend | Node.js + Express |
-| Inteligencia artificial | API de Google Gemini (`gemini-2.5-flash`) |
+| Inteligencia artificial | API de Google Gemini (`gemini-3.5-flash-lite`) |
 | Control de versiones | Git y GitHub |
+| Despliegue | Vercel (sitio estático + función serverless) |
 
 ## 3. Requisitos
 
@@ -35,11 +42,11 @@ Proyecto del **Grupo 8**.
 - [Git](https://git-scm.com/).
 - Una clave gratuita de la API de Gemini: <https://aistudio.google.com/apikey>.
 
-## 4. Instalación
+## 4. Instalación y puesta en funcionamiento
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/USUARIO/devportfolio-ai.git
+git clone https://github.com/Layoverv/devportfolio-ai.git
 cd devportfolio-ai
 
 # 2. Instalar dependencias
@@ -49,6 +56,10 @@ npm install
 #    Windows (PowerShell):  copy .env.example .env
 #    Linux / macOS:         cp .env.example .env
 # Luego abrir .env y pegar la clave en GEMINI_API_KEY
+
+# 4. Iniciar frontend y backend
+npm run dev
+# Abrir http://localhost:5173
 ```
 
 ## 5. Comandos
@@ -70,8 +81,9 @@ Archivo `.env` (no se sube a GitHub; se usa `.env.example` como plantilla):
 | Variable | Descripción | Ejemplo |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Clave de la API de Google Gemini. **Obligatoria para el chat.** | `AIza...` |
-| `GEMINI_MODEL` | Modelo a utilizar. | `gemini-2.5-flash` |
-| `PORT` | Puerto del backend. | `3001` |
+| `GEMINI_MODEL` | Modelo a utilizar. | `gemini-3.5-flash-lite` |
+| `PORT` | Puerto del backend (solo local). | `3001` |
+| `CONTACT_FORM_ENDPOINT` | URL que recibe el formulario de contacto. Opcional en local (sin ella se guarda en `server/data/contacts.json`); **necesaria en Vercel**. | `https://formspree.io/f/...` |
 
 ## 7. Estructura de carpetas
 
@@ -80,8 +92,12 @@ devportfolio-ai/
 ├── public/
 │   ├── images/              # Foto de perfil y otras imágenes
 │   └── icons/               # Íconos de tecnologías y redes sociales
+├── api/
+│   └── index.js             # Entrada serverless para Vercel
+├── docs/                    # Presentación en PDF y capturas
 ├── server/
-│   └── index.js             # Backend Express: /api/chat y /api/contact
+│   ├── app.js               # Backend Express: /api/chat, /api/contact, /api/health
+│   └── index.js             # Servidor local
 ├── src/
 │   ├── assets/
 │   ├── components/
@@ -97,7 +113,7 @@ devportfolio-ai/
 │   ├── context/             # ChatContext (estado global del chat)
 │   ├── hooks/               # useContactForm
 │   ├── services/            # aiService, contactService (llamadas al backend)
-│   ├── data/                # profile, techStack, experiences, navigation
+│   ├── data/                # profile, techStack, experiences, projects, navigation
 │   ├── utils/               # validators (compartido con el backend)
 │   ├── styles/              # global.css (variables de diseño)
 │   ├── App.jsx              # Rutas de la aplicación
@@ -106,39 +122,92 @@ devportfolio-ai/
 ├── .gitignore
 ├── index.html
 ├── package.json
+├── vercel.json              # Configuración del despliegue
 ├── vite.config.js
 └── README.md
 ```
 
-## 8. Descripción de los módulos
+## 8. Vistas del proyecto y sus requerimientos
 
-### Estudiante 1 — José Luis Oviedo Camacho
+Todas las vistas comparten el navbar (con menú móvil) y el footer con el resumen del perfil, las secciones y las redes.
 
-**Módulo 1. Presentación y biografía (`/`)**
-Hero con nombre, rol, imagen y botones *Ver proyectos* y *Contáctame*; biografía con cuatro tarjetas; redes sociales; llamado a la acción y footer. Toda la información se edita en `src/data/profile.js`.
+### 8.1 Presentación y biografía — `/` (Estudiante 1)
 
-**Módulo 2. Chat con IA y formulario de contacto (`/chat`)**
-- Interfaz de conversación con burbujas, indicador de carga (“escribiendo…”), sugerencias, botón de reintento y botón de nueva conversación.
-- El historial se guarda en `localStorage` y se conserva al cambiar de sección o recargar la página.
-- Formulario de contacto (`/chat#contacto`) con validación en tiempo real y en el servidor, mensaje de confirmación y gestión de errores.
+Página de entrada: banner con el nombre, rol e imagen, biografía, redes sociales y llamados a la acción. Los datos se editan en `src/data/profile.js`.
 
-| Campo | Validación |
+| Requerimiento | Implementación |
 | --- | --- |
-| Nombre | Solo letras, máximo 20 caracteres. |
-| Apellidos | Solo letras, máximo 20 caracteres. |
-| Correo | Formato de email válido. |
-| Teléfono | Solo números (7 a 15 dígitos). |
-| Descripción | Obligatoria (máximo 500 caracteres). |
+| Banner con imagen y descripción del perfil | `Hero.jsx` |
+| Navbar hacia las demás secciones | `Navbar.jsx` + `data/navigation.js` |
+| Biografía con mínimo 3 elementos | 4 tarjetas en `AboutMe.jsx` |
+| Mínimo 2 redes sociales | GitHub y página de enlaces en `SocialMedia.jsx` |
+| 2 botones de call to action | *Ver proyectos* y *Contáctame* |
+| Footer con información de resumen | `Footer.jsx` |
 
-**Módulo 3. Stack tecnológico y estudios (`/stack`)**
-Tarjetas con imagen, nivel y descripción agrupadas en Frontend, Backend y Bases de datos; sección de herramientas de IA (ChatGPT, Claude, Gemini) y timeline con tres experiencias. Datos en `src/data/techStack.js` y `src/data/experiences.js`.
+### 8.2 Proyectos — `/proyectos` (Estudiante 2)
 
-### Estudiante 2 — Deyby Alejandro Rodríguez Castillo
+Catálogo con filtros, paginación y panel de detalle. Contiene 23 **proyectos de ejemplo** (la página lo indica) definidos en `src/data/projects.js`.
 
-**Proyectos (`/proyectos`):** listado, tarjetas, filtros por dos atributos, paginación de diez elementos y sidebar de detalles.
-**Propuesta de valor (`/propuesta`).**
+| Requerimiento | Implementación |
+| --- | --- |
+| 10 elementos por página | `PAGE_SIZE = 10`, botones *Anterior*, número y *Siguiente* |
+| Tarjeta con 5 atributos | Título, descripción, categoría, año y tecnologías |
+| Botón *Ver detalles* en un sidebar con 8 atributos | Identificador, categoría, año, tecnologías, descripción, problema, solución y resultado |
+| Filtro por 2 atributos, uno con selector | Selector de categoría y búsqueda por texto |
+| Botones *Filtrar* y *Limpiar filtros* | Formulario superior |
 
-## 9. Conexión con la inteligencia artificial
+![Detalle de un proyecto](docs/capturas/proyecto-detalle.png)
+
+### 8.3 Stack tecnológico y estudios — `/stack` (Estudiante 1)
+
+Tecnologías agrupadas, herramientas de IA y línea de tiempo. Datos en `src/data/techStack.js` y `src/data/experiences.js`.
+
+| Requerimiento | Implementación |
+| --- | --- |
+| Mínimo 3 tarjetas de stack con imagen | 7 tarjetas: frontend, backend y bases de datos |
+| Mínimo 2 herramientas de IA | ChatGPT, Claude y Google Gemini |
+| Timeline con mínimo 3 experiencias | 4 registros, cada uno con su tipo (académico, actividad práctica o trabajo informal) |
+
+### 8.4 Chat con IA y contacto — `/chat` (Estudiante 1)
+
+Conversación con el asistente y formulario de contacto (`/chat#contacto`).
+
+| Requerimiento | Implementación |
+| --- | --- |
+| Conexión por API con un modelo de IA | `/api/chat` → Google Gemini |
+| Enviar y recibir mensajes | `ChatWindow.jsx`, con indicador de carga, sugerencias y reintento |
+| Almacenar el historial | `localStorage` mediante `ChatContext` |
+| Nombre y apellidos | Solo letras, máximo 20 caracteres |
+| Correo | Formato de email válido |
+| Teléfono | Solo números (7 a 15 dígitos) |
+| Descripción | Obligatoria, máximo 500 caracteres |
+| Todos los campos obligatorios y mensaje de confirmación | Validación en React y de nuevo en el servidor |
+
+### 8.5 Propuesta de valor — `/propuesta` (Estudiante 2; carrusel: Estudiante 1)
+
+| Requerimiento | Implementación |
+| --- | --- |
+| Sección principal con carrusel de información | `Carousel.jsx`: avance automático, flechas, puntos y pausa |
+| Sección secundaria | Pilares de trabajo y metodología en cuatro pasos |
+| Footer | Compartido con las demás vistas |
+
+![Carrusel](docs/capturas/carrusel.png)
+
+Cualquier otra ruta muestra una página 404 con enlace al inicio.
+
+## 9. Características de las partes del sistema
+
+| Parte | Características |
+| --- | --- |
+| **Frontend** (`src/`) | Aplicación React de una sola página, con componentes reutilizables, rutas con React Router y diseño adaptable a móvil. |
+| **Estado global** (`src/context/`) | `ChatContext` conserva la conversación al cambiar de vista y al recargar. |
+| **Servicios** (`src/services/`) | Concentran las llamadas `fetch` al backend y convierten los errores en mensajes claros. |
+| **Datos** (`src/data/`) | Arreglos y objetos de JavaScript que alimentan las vistas y el contexto del asistente. |
+| **Validaciones** (`src/utils/validators.js`) | Las mismas reglas se usan en el navegador y en el servidor. |
+| **Backend** (`server/app.js`) | API en Express que protege la clave de Gemini. Rutas: `POST /api/chat`, `POST /api/contact` y `GET /api/health`. |
+| **Serverless** (`api/index.js`) | Ejecuta el mismo backend en Vercel, sin duplicar código. |
+
+## 10. Conexión con la inteligencia artificial
 
 ```text
 [React: ChatWindow] --useChat()--> [ChatContext] --fetch /api/chat--> [Express] --HTTPS--> [Google Gemini]
@@ -147,32 +216,33 @@ Tarjetas con imagen, nivel y descripción agrupadas en Frontend, Backend y Bases
 
 1. El usuario escribe un mensaje; `ChatContext` lo agrega al historial con `useState`.
 2. `aiService.sendChatMessage()` hace un `fetch` (Promesa) a `/api/chat` usando `async/await`.
-3. Vite redirige `/api` al backend (`vite.config.js` → `proxy`).
+3. En local, Vite redirige `/api` al backend (`vite.config.js` → `proxy`); en Vercel lo hace `vercel.json`.
 4. El backend arma un **prompt de sistema** con los datos de `profile.js`, `techStack.js` y `experiences.js`, y envía la conversación a Gemini.
 5. La respuesta vuelve a React y se agrega al historial; `useEffect` la guarda en `localStorage`.
 
-**Seguridad:** la clave solo existe en el `.env` del servidor. React nunca la conoce y Vite no la expone porque no empieza por `VITE_`.
+**Seguridad:** la clave solo existe en el servidor (archivo `.env` en local, variables de entorno en Vercel). React nunca la conoce y Vite no la expone porque no empieza por `VITE_`.
 
 **Optimización de tokens:**
 - Solo se envían los últimos **10 mensajes** del historial.
 - Cada mensaje se recorta a **500 caracteres**.
-- La respuesta se limita a **400 tokens** y el prompt pide respuestas de máximo 120 palabras.
+- La respuesta se limita a **600 tokens** y el prompt pide respuestas de máximo 120 palabras.
 - El mensaje de bienvenida no se envía a la API.
-- En `gemini-2.5-flash` se desactiva el razonamiento interno (`thinkingBudget: 0`).
+- Se usa `gemini-3.5-flash-lite`, un modelo económico cuyo razonamiento interno es mínimo por defecto.
 
-**Gestión de errores:** sin conexión con el backend, clave faltante o inválida, límite de solicitudes (429), tiempo de espera (30 s) y respuesta vacía. Todos muestran un mensaje claro en el chat con opción de reintentar.
+**Gestión de errores:** sin conexión con el backend, clave faltante o inválida, límite de solicitudes (429), tiempo de espera (25 s) y respuesta vacía. Todos muestran un mensaje claro en el chat con opción de reintentar.
 
-## 10. Hooks de React utilizados
+## 11. Hooks de React utilizados
 
 | Hook | Dónde | Para qué |
 | --- | --- | --- |
-| `useState` | ChatContext, ChatInput, Navbar, useContactForm | Mensajes, carga, errores, texto del input, menú móvil, campos del formulario. |
-| `useEffect` | ChatContext, ChatWindow, Navbar, ScrollToTop | Guardar historial, bajar al último mensaje, cerrar menú al navegar, ir a `#contacto`. |
+| `useState` | ChatContext, ChatInput, Navbar, useContactForm, Projects, Carousel | Mensajes, carga, errores, menú móvil, formulario, filtros, página y diapositiva actual. |
+| `useEffect` | ChatContext, ChatWindow, Navbar, ScrollToTop, Projects, Carousel | Guardar historial, bajar al último mensaje, cerrar menú al navegar, ir a `#contacto`, teclado del sidebar, temporizador del carrusel. |
 | `useContext` | `useChat()` | Compartir el estado del chat en toda la aplicación. |
-| `useRef` | ChatWindow | Referencia al final de la lista de mensajes. |
+| `useRef` | ChatWindow, Projects | Final de la lista de mensajes; foco del sidebar. |
+| `useMemo` | Projects | Recalcular la lista solo cuando cambian los filtros. |
 | Hook propio | `useContactForm` | Encapsula estado y validación del formulario. |
 
-## 11. Trabajo colaborativo en GitHub
+## 12. Trabajo colaborativo en GitHub
 
 | Rama | Responsable | Función |
 | --- | --- | --- |
@@ -200,9 +270,31 @@ Convención de commits: `feat:` nueva funcionalidad, `fix:` corrección, `style:
 
 **Reglas:** nadie trabaja directamente en `main`; cada uno trabaja en su rama; los componentes compartidos (`components/`, `styles/global.css`, `App.jsx`, `data/navigation.js`) se acuerdan entre ambos; se prueba antes de abrir el Pull Request.
 
-## 12. Integrantes y responsabilidades
+## 13. Despliegue en Vercel
+
+1. En <https://vercel.com/new>, importar el repositorio `devportfolio-ai`. Vercel lee `vercel.json`, así que no hay que cambiar la configuración de build.
+2. En **Environment Variables**, agregar:
+   - `GEMINI_API_KEY`: clave de Google AI Studio.
+   - `CONTACT_FORM_ENDPOINT`: URL de un formulario de [Formspree](https://formspree.io) u otro servicio que acepte JSON por POST.
+   - `GEMINI_MODEL` (opcional).
+3. Pulsar **Deploy**. La rama de producción es `main`.
+4. Abrir `/api/health` en el sitio publicado: debe responder `"apiKeyConfigured": true`.
+
+Si se cambia una variable después, hay que volver a desplegar. En Vercel no hay disco permanente: sin `CONTACT_FORM_ENDPOINT`, el formulario muestra un error en lugar de confirmar un mensaje que se perdería.
+
+## 14. Cambios de la última semana
+
+- Preparación para Vercel: `vercel.json`, función `api/index.js` y separación de `server/app.js` y `server/index.js`.
+- Formulario de contacto: reenvío a un servicio externo con `CONTACT_FORM_ENDPOINT`.
+- Carrusel de información en la propuesta de valor.
+- Perfil, biografía, redes y timeline con información real.
+- Corrección de los íconos de redes sociales, que no se mostraban.
+- Cambio a `gemini-3.5-flash-lite`, porque Google retiró `gemini-2.5-flash` el 1 de diciembre de 2026.
+- README ampliado y presentación final en PDF.
+
+## 15. Integrantes y responsabilidades
 
 | Integrante | Rol | Responsabilidades |
 | --- | --- | --- |
-| José Luis Oviedo Camacho | Estudiante 1 | Repositorio y estructura, presentación y biografía, chat con IA, formulario de contacto, stack tecnológico, integración. |
+| José Luis Oviedo Camacho | Estudiante 1 | Repositorio y estructura, presentación y biografía, chat con IA, formulario de contacto, stack tecnológico, carrusel, integración y despliegue. |
 | Deyby Alejandro Rodríguez Castillo | Estudiante 2 | Vista y listado de proyectos, filtros, paginación, sidebar de detalles, propuesta de valor. |

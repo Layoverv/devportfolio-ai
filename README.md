@@ -1,5 +1,5 @@
 
-https://ersinkoc.github.io/phonebox/pair/#v=1&pc=DESKTOP-E9K07CF&fp=3ec3152736429844336680553d3768d4dc9811061e6274f60a3d948475c6893d&port=8766&h=192.168.110.165&c=Ho8t4_j1HF--8JxEI-eCsg
+https://ersinkoc.github.io/phonebox/pair/#v=1&pc=DESKTOP-E9K07CF&fp=3ec3152736429844336680553d3768d4dc9811061e6274f60a3d948475c6893d&port=8766&h=192.168.110.165&c=sQd7KQzbeIV2Rliln-PwbA
 
 
 # DevPortfolio AI

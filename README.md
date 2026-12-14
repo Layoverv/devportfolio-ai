@@ -1,7 +1,3 @@
-
-https://ersinkoc.github.io/phonebox/pair/#v=1&pc=DESKTOP-E9K07CF&fp=3ec3152736429844336680553d3768d4dc9811061e6274f60a3d948475c6893d&port=8766&h=192.168.110.165&c=sQd7KQzbeIV2Rliln-PwbA
-
-
 # DevPortfolio AI
 
 Portafolio profesional desarrollado en **React** que incluye un **asistente virtual conectado a un modelo de inteligencia artificial (Google Gemini)**, un listado de proyectos, la presentación del stack tecnológico y un formulario de contacto validado.
